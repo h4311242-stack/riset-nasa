@@ -1,5 +1,7 @@
 import csv
 import os
+import socket
+socket.setdefaulttimeout(25)
 import time
 import warnings
 import winsound
@@ -29,7 +31,7 @@ def check_unclaimed_nasa(tic_number):
         ps_hits = NasaExoplanetArchive.query_criteria(table="pscomppars", where=f"tic_id='TIC {tic_number}'")
         return (len(toi_hits) == 0) and (len(ps_hits) == 0)
     except Exception:
-        return True
+        return False
 
 def play_discovery_alarm():
     try:
