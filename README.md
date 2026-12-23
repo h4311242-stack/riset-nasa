@@ -2,6 +2,11 @@
 
 An automated, 24/7 computational astrophysics pipeline written in Python to detect, vet, and visualize uncataloged exoplanet transit candidates and eclipsing binary systems using real photometric time-series data from **NASA's Transiting Exoplanet Survey Satellite (TESS)**.
 
+### 📸 Sample Automated Vetting & Discovery Outputs
+![Uncataloged Eclipsing Binary TIC 55535451](DISCOVERY_TIC_55535451_S80.png)
+![4-Panel Vetting Report TIC 22578130](UNCLAIMED_4PANEL_TIC_22578130_S66.png)
+
+
 ---
 
 ## 🚀 Key Features
