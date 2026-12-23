@@ -8,12 +8,13 @@ import lightkurve as lk
 import matplotlib.pyplot as plt
 from astropy.coordinates import SkyCoord
 import astropy.units as u
+from astroquery.mast import Catalogs
 from astroquery.skyview import SkyView
 from astroquery.ipac.nexsci.nasa_exoplanet_archive import NasaExoplanetArchive
 
 warnings.filterwarnings("ignore")
 
-print("=== BLS EXOPLANET HUNTER V6 (TRUE PLANET FILTER + AUTO-VETTING) ===")
+print("=== BLS EXOPLANET HUNTER V7.2 (BRIGHT DWARF + FLAT BASELINE + STRICT VETTING) ===")
 print("Press Ctrl + C in the terminal anytime to stop scanning.\n")
 
 log_file = "unclaimed_candidates_log.csv"
@@ -38,135 +39,148 @@ def play_discovery_alarm():
         print("\a")
 
 scanned_tics = set()
-attempt = 0
+total_scanned = 0
 
 while True:
     try:
-        tic_id = str(np.random.randint(10000000, 150000000))
-        if tic_id in scanned_tics:
-            continue
-        scanned_tics.add(tic_id)
-        attempt += 1
+        ra_center = float(np.random.uniform(0, 360))
+        dec_center = float(np.random.uniform(-75, 75))
+        print(f"[CATALOG FETCH] Pulling bright dwarf stars near RA={ra_center:.1f}, Dec={dec_center:.1f}...")
 
-        print(f"[#{attempt}] Checking TIC {tic_id}...")
-        search_result = lk.search_lightcurve(f"TIC {tic_id}", mission="TESS", author=("SPOC", "QLP", "TESS-SPOC"))
+        tic_table = Catalogs.query_criteria(
+            catalog="Tic",
+            coordinates=SkyCoord(ra=ra_center * u.deg, dec=dec_center * u.deg),
+            radius=3.5 * u.deg,
+            Tmag=[7.0, 11.5],
+            rad=[0.3, 1.6],
+            objType="STAR"
+        )
+        tic_ids = [str(x) for x in tic_table["ID"]]
+        np.random.shuffle(tic_ids)
+        print(f"  -> Loaded {len(tic_ids)} verified bright dwarf stars! Starting rapid scan...\n")
 
-        if len(search_result) == 0:
-            print(f"  -> No TESS data for TIC {tic_id}. Next...\n")
-            continue
+        for tic_id in tic_ids:
+            if tic_id in scanned_tics:
+                continue
+            scanned_tics.add(tic_id)
+            total_scanned += 1
 
-        spoc_hits = [r for r in search_result if "SPOC" in str(r.author[0])]
-        target_info = spoc_hits[-1] if len(spoc_hits) > 0 else search_result[-1]
-        sector = str(target_info.mission[0]).replace("TESS Sector ", "")
-        author = str(target_info.author[0])
+            print(f"[#{total_scanned}] Checking Dwarf Star TIC {tic_id}...")
+            search_result = lk.search_lightcurve(f"TIC {tic_id}", mission="TESS", author=("SPOC", "QLP", "TESS-SPOC"))
 
-        print(f"  -> [FOUND] Sector {sector} ({author})! Cleaning & scanning...")
-        lc_raw = target_info.download()
-
-        star_rad = lc_raw.meta.get("RADIUS", 1.0)
-        if star_rad is not None and float(star_rad) > 1.8:
-            print(f"  -> Skipped Red Giant star (Radius = {float(star_rad):.2f} R_Sun > 1.8).\n")
-            continue
-
-        lc = lc_raw.remove_nans().remove_outliers(sigma=5).flatten(window_length=401)
-        cadence_days = float(np.nanmedian(np.diff(lc.time.value)))
-        adaptive_bin = max(0.015, cadence_days * 1.8)
-
-        trial_periods = np.linspace(0.8, 12.0, 3000)
-        bls = lc.to_periodogram(method="bls", period=trial_periods, frequency_factor=500)
-
-        best_period = float(bls.period_at_max_power.value)
-        best_t0 = float(bls.transit_time_at_max_power.value)
-        best_depth = float(bls.depth_at_max_power.value) * 100.0
-        max_power = float(bls.max_power.value)
-
-        lc_fold = lc.fold(period=best_period, epoch_time=best_t0)
-        in_transit_pts = np.sum(np.abs(lc_fold.phase.value) < 0.04)
-        baseline_pts = np.sum((np.abs(lc_fold.phase.value) >= 0.08) & (np.abs(lc_fold.phase.value) <= 0.25))
-
-        if max_power > 80 and (0.04 <= best_depth <= 2.5) and in_transit_pts >= 6 and baseline_pts >= 30:
-            odd_flux = lc_fold[(lc_fold.even_mask == False) & (np.abs(lc_fold.phase.value) < 0.03)].flux.value
-            even_flux = lc_fold[(lc_fold.even_mask == True) & (np.abs(lc_fold.phase.value) < 0.03)].flux.value
-            if len(odd_flux) < 3 or len(even_flux) < 3:
-                print("  -> Filtered out (Insufficient odd/even transit coverage).\n")
+            if len(search_result) == 0:
+                print(f"  -> Not observed by TESS yet. Next...\n")
                 continue
 
-            odd_drop = 1.0 - float(np.nanmedian(odd_flux))
-            even_drop = 1.0 - float(np.nanmedian(even_flux))
-            if odd_drop <= 0 or even_drop <= 0 or (max(odd_drop, even_drop) / min(odd_drop, even_drop) > 1.8):
-                print(f"  -> Rejected Odd/Even Mismatch (Odd drop: {odd_drop*100:.2f}%, Even drop: {even_drop*100:.2f}%).\n")
-                continue
+            spoc_hits = [r for r in search_result if "SPOC" in str(r.author[0])]
+            target_info = spoc_hits[-1] if len(spoc_hits) > 0 else search_result[-1]
+            sector = str(target_info.mission[0]).replace("TESS Sector ", "")
+            author = str(target_info.author[0])
 
-            print(f"  [?] TRUE PLANET CANDIDATE on TIC {tic_id} (P={best_period:.4f}d, Depth={best_depth:.2f}%). Checking NASA Archive...")
-            if not check_unclaimed_nasa(tic_id):
-                print(f"  -> [ALREADY KNOWN] TIC {tic_id} is already in NASA Exoplanet Archive! Skipping...\n")
-                continue
+            print(f"  -> [FOUND] Sector {sector} ({author})! Downloading & scanning...")
+            lc_raw = target_info.download()
+            lc = lc_raw.remove_nans().remove_outliers(sigma=5).flatten(window_length=401)
 
-            play_discovery_alarm()
-            exofop_url = f"https://caltech.edu{tic_id}"
-            print(f"  [!!!] UNCLAIMED PLANET CANDIDATE: TIC {tic_id} | P = {best_period:.4f} d | Depth = {best_depth:.2f}% | Power = {max_power:.1f}")
-            print(f"        Generating 4-Panel Vetting & Satellite Report...")
+            cadence_days = float(np.nanmedian(np.diff(lc.time.value)))
+            adaptive_bin = max(0.015, cadence_days * 1.8)
 
-            fig, axes = plt.subplots(2, 2, figsize=(14, 10))
-            y_min = max(0.95, 1.0 - (best_depth / 100.0) * 2.5)
-            y_max = min(1.02, 1.0 + (best_depth / 100.0) * 1.5)
+            trial_periods = np.linspace(0.8, 12.0, 2500)
+            bls = lc.to_periodogram(method="bls", period=trial_periods, frequency_factor=500)
 
-            lc_bin = lc_fold.bin(time_bin_size=adaptive_bin)
-            lc_fold.scatter(ax=axes[0, 0], alpha=0.25, color="slategray", label="TESS Flux")
-            axes[0, 0].plot(lc_bin.phase.value, lc_bin.flux.value, color="crimson", marker="o", markersize=4, lw=1.8, label=f"Transit (P={best_period:.4f}d)")
-            axes[0, 0].set_xlim(-0.30, 0.30)
-            axes[0, 0].set_ylim(y_min, y_max)
-            axes[0, 0].set_title(f"1. Planet Candidate: TIC {tic_id} (Depth: {best_depth:.2f}%)")
-            axes[0, 0].legend(loc="lower right", fontsize=8)
+            best_period = float(bls.period_at_max_power.value)
+            best_t0 = float(bls.transit_time_at_max_power.value)
+            best_depth = float(bls.depth_at_max_power.value) * 100.0
+            max_power = float(bls.max_power.value)
 
-            odd_bin = lc_fold[lc_fold.even_mask == False].bin(time_bin_size=adaptive_bin * 1.2)
-            even_bin = lc_fold[lc_fold.even_mask == True].bin(time_bin_size=adaptive_bin * 1.2)
-            axes[0, 1].plot(odd_bin.phase.value, odd_bin.flux.value, color="royalblue", marker="o", markersize=4, lw=1.6, label="Odd Transits (1,3,5...)")
-            axes[0, 1].plot(even_bin.phase.value, even_bin.flux.value, color="darkorange", marker="s", markersize=4, lw=1.6, label="Even Transits (2,4,6...)")
-            axes[0, 1].set_xlim(-0.30, 0.30)
-            axes[0, 1].set_ylim(y_min, y_max)
-            axes[0, 1].set_title("2. Odd vs Even Vetting (Passed)")
-            axes[0, 1].legend(loc="lower right", fontsize=8)
+            lc_fold = lc.fold(period=best_period, epoch_time=best_t0)
+            in_transit_pts = np.sum(np.abs(lc_fold.phase.value) < 0.04)
+            baseline_pts = np.sum((np.abs(lc_fold.phase.value) >= 0.08) & (np.abs(lc_fold.phase.value) <= 0.25))
 
-            try:
-                tpf_search = lk.search_targetpixelfile(f"TIC {tic_id}", mission="TESS")
-                if len(tpf_search) > 0:
-                    tpf = tpf_search[-1].download()
-                else:
-                    tpf = lk.search_tesscut(f"TIC {tic_id}", sector=int(sector)).download(cutout_size=11)
-                tpf.plot(ax=axes[1, 0], title=f"3. TESS Camera Snapshot (Sector {sector})", show_colorbar=False)
-            except Exception:
-                axes[1, 0].text(0.5, 0.5, "TESS Cutout Unavailable", ha="center", va="center")
-                axes[1, 0].set_title(f"3. TESS Camera Snapshot (S{sector})")
+            if max_power > 75 and (0.04 <= best_depth <= 2.5) and in_transit_pts >= 6 and baseline_pts >= 30:
+                # Filter 1: Flat Baseline Check (Rejects wavy stellar rotation modulation)
+                baseline_flux = lc_fold[(np.abs(lc_fold.phase.value) >= 0.08) & (np.abs(lc_fold.phase.value) <= 0.25)].flux.value
+                if np.nanstd(baseline_flux) > (best_depth / 100.0) * 0.45:
+                    print(f"  -> Skipped Stellar Rotation Wave (Baseline not flat).\n")
+                    continue
 
-            try:
-                ra, dec = float(lc_raw.ra), float(lc_raw.dec)
-                pos = SkyCoord(ra=ra * u.deg, dec=dec * u.deg)
-                imgs = SkyView.get_images(position=pos, survey=["DSS2 Red"], radius=2.5 * u.arcmin)
-                axes[1, 1].imshow(imgs[0][0].data, cmap="magma", origin="lower")
-                axes[1, 1].plot(imgs[0][0].data.shape[1] // 2, imgs[0][0].data.shape[0] // 2, "c+", markersize=15, markeredgewidth=2)
-                axes[1, 1].set_title(f"4. Optical Sky View (RA:{ra:.2f}, Dec:{dec:.2f})")
-            except Exception:
-                axes[1, 1].text(0.5, 0.5, "Optical Survey Unavailable", ha="center", va="center")
+                # Filter 2: Strict Odd vs Even Depth Consistency Check (<= 1.25 ratio)
+                odd_flux = lc_fold[(lc_fold.even_mask == False) & (np.abs(lc_fold.phase.value) < 0.03)].flux.value
+                even_flux = lc_fold[(lc_fold.even_mask == True) & (np.abs(lc_fold.phase.value) < 0.03)].flux.value
+                if len(odd_flux) < 3 or len(even_flux) < 3:
+                    print("  -> Filtered out (Insufficient odd/even coverage).\n")
+                    continue
 
-            plt.tight_layout()
-            img_name = f"PLANET_CANDIDATE_TIC_{tic_id}_S{sector}.png"
-            plt.savefig(img_name, dpi=150)
-            plt.close()
+                odd_drop = 1.0 - float(np.nanmedian(odd_flux))
+                even_drop = 1.0 - float(np.nanmedian(even_flux))
+                if odd_drop <= 0 or even_drop <= 0 or (max(odd_drop, even_drop) / min(odd_drop, even_drop) > 1.25):
+                    print(f"  -> Rejected Odd/Even Mismatch (Odd: {odd_drop*100:.2f}%, Even: {even_drop*100:.2f}%).\n")
+                    continue
 
-            with open(log_file, mode="a", newline="") as f:
-                writer = csv.writer(f)
-                writer.writerow([f"TIC {tic_id}", "UNCLAIMED_PLANET_CANDIDATE", sector, f"{best_period:.5f}", f"{best_depth:.3f}%", f"{best_t0:.5f}", f"{max_power:.2f}", exofop_url])
+                print(f"  [?] TRUE PLANET CANDIDATE on TIC {tic_id} (P={best_period:.4f}d, Depth={best_depth:.2f}%). Verifying NASA Archive...")
+                if not check_unclaimed_nasa(tic_id):
+                    print(f"  -> [ALREADY KNOWN] TIC {tic_id} is already in NASA Exoplanet Archive!\n")
+                    continue
 
-            print(f"  -> [SAVED] {img_name} & logged to {log_file}")
-            print(f"  -> Verify at NASA ExoFOP: {exofop_url}\n")
-        else:
-            print(f"  -> Filtered out (Power: {max_power:.1f} | Depth: {best_depth:.2f}% | Pts: {in_transit_pts}).\n")
+                play_discovery_alarm()
+                exofop_url = f"https://caltech.edu{tic_id}"
+                print(f"  [!!!] UNCLAIMED PLANET CANDIDATE: TIC {tic_id} | P = {best_period:.4f} d | Depth = {best_depth:.2f}% | Power = {max_power:.1f}")
 
-        time.sleep(0.3)
+                fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+                y_min = max(0.95, 1.0 - (best_depth / 100.0) * 2.5)
+                y_max = min(1.02, 1.0 + (best_depth / 100.0) * 1.5)
+
+                lc_bin = lc_fold.bin(time_bin_size=adaptive_bin)
+                lc_fold.scatter(ax=axes[0, 0], alpha=0.25, color="slategray", label="TESS Flux")
+                axes[0, 0].plot(lc_bin.phase.value, lc_bin.flux.value, color="crimson", marker="o", markersize=4, lw=1.8, label=f"Transit (P={best_period:.4f}d)")
+                axes[0, 0].set_xlim(-0.30, 0.30)
+                axes[0, 0].set_ylim(y_min, y_max)
+                axes[0, 0].set_title(f"1. Planet Candidate: TIC {tic_id} (Depth: {best_depth:.2f}%)")
+                axes[0, 0].legend(loc="lower right", fontsize=8)
+
+                odd_bin = lc_fold[lc_fold.even_mask == False].bin(time_bin_size=adaptive_bin * 1.2)
+                even_bin = lc_fold[lc_fold.even_mask == True].bin(time_bin_size=adaptive_bin * 1.2)
+                axes[0, 1].plot(odd_bin.phase.value, odd_bin.flux.value, color="royalblue", marker="o", markersize=4, lw=1.6, label="Odd Transits")
+                axes[0, 1].plot(even_bin.phase.value, even_bin.flux.value, color="darkorange", marker="s", markersize=4, lw=1.6, label="Even Transits")
+                axes[0, 1].set_xlim(-0.30, 0.30)
+                axes[0, 1].set_ylim(y_min, y_max)
+                axes[0, 1].set_title("2. Odd vs Even Vetting (Passed)")
+                axes[0, 1].legend(loc="lower right", fontsize=8)
+
+                try:
+                    tpf_search = lk.search_targetpixelfile(f"TIC {tic_id}", mission="TESS")
+                    tpf = tpf_search[-1].download() if len(tpf_search) > 0 else lk.search_tesscut(f"TIC {tic_id}", sector=int(sector)).download(cutout_size=11)
+                    tpf.plot(ax=axes[1, 0], title=f"3. TESS Camera Snapshot (Sector {sector})", show_colorbar=False)
+                except Exception:
+                    axes[1, 0].text(0.5, 0.5, "TESS Cutout Unavailable", ha="center", va="center")
+
+                try:
+                    ra_s, dec_s = float(lc_raw.ra), float(lc_raw.dec)
+                    pos = SkyCoord(ra=ra_s * u.deg, dec=dec_s * u.deg)
+                    imgs = SkyView.get_images(position=pos, survey=["DSS2 Red"], radius=2.5 * u.arcmin)
+                    axes[1, 1].imshow(imgs[0][0].data, cmap="magma", origin="lower")
+                    axes[1, 1].plot(imgs[0][0].data.shape[1] // 2, imgs[0][0].data.shape[0] // 2, "c+", markersize=15, markeredgewidth=2)
+                    axes[1, 1].set_title(f"4. Optical Sky View (RA:{ra_s:.2f}, Dec:{dec_s:.2f})")
+                except Exception:
+                    axes[1, 1].text(0.5, 0.5, "Optical Survey Unavailable", ha="center", va="center")
+
+                plt.tight_layout()
+                img_name = f"PLANET_CANDIDATE_TIC_{tic_id}_S{sector}.png"
+                plt.savefig(img_name, dpi=150)
+                plt.close()
+
+                with open(log_file, mode="a", newline="") as f:
+                    writer = csv.writer(f)
+                    writer.writerow([f"TIC {tic_id}", "UNCLAIMED_PLANET_CANDIDATE", sector, f"{best_period:.5f}", f"{best_depth:.3f}%", f"{best_t0:.5f}", f"{max_power:.2f}", exofop_url])
+
+                print(f"  -> [SAVED] {img_name} & logged to {log_file}\n")
+            else:
+                print(f"  -> No planet transit (Power: {max_power:.1f} | Depth: {best_depth:.2f}%).\n")
+
+            time.sleep(0.2)
 
     except KeyboardInterrupt:
         print("\n=== SCAN STOPPED BY USER ===")
         break
     except Exception as e:
-        print(f"  -> Skipped TIC {tic_id}: {e}\n")
+        print(f"  -> Retrying catalog fetch: {e}\n")
+        time.sleep(1)
