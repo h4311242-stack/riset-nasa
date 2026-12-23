@@ -14,7 +14,7 @@ from astroquery.ipac.nexsci.nasa_exoplanet_archive import NasaExoplanetArchive
 
 warnings.filterwarnings("ignore")
 
-print("=== BLS EXOPLANET HUNTER V7.2 (BRIGHT DWARF + FLAT BASELINE + STRICT VETTING) ===")
+print("=== BLS EXOPLANET HUNTER V8 (MILKY WAY + OUTER SKY + 20-DAY ORBIT) ===")
 print("Press Ctrl + C in the terminal anytime to stop scanning.\n")
 
 log_file = "unclaimed_candidates_log.csv"
@@ -43,21 +43,26 @@ total_scanned = 0
 
 while True:
     try:
-        ra_center = float(np.random.uniform(0, 360))
-        dec_center = float(np.random.uniform(-75, 75))
-        print(f"[CATALOG FETCH] Pulling bright dwarf stars near RA={ra_center:.1f}, Dec={dec_center:.1f}...")
+        # 50% dense Milky Way Galactic Plane (-15 to +15 deg), 50% cleaner Outer Sky (-80 to +80 deg)
+        is_galactic_plane = np.random.rand() < 0.5
+        gal_l = float(np.random.uniform(0, 360))
+        gal_b = float(np.random.uniform(-15, 15)) if is_galactic_plane else float(np.random.uniform(-80, 80))
+        zone_label = "MILKY WAY PLANE" if is_galactic_plane else "OUTER GALACTIC SKY"
+
+        gal_coord = SkyCoord(l=gal_l * u.deg, b=gal_b * u.deg, frame="galactic").icrs
+        print(f"[{zone_label}] Aiming telescope (l={gal_l:.1f}, b={gal_b:.1f} | RA={gal_coord.ra.deg:.1f}, Dec={gal_coord.dec.deg:.1f})...")
 
         tic_table = Catalogs.query_criteria(
             catalog="Tic",
-            coordinates=SkyCoord(ra=ra_center * u.deg, dec=dec_center * u.deg),
-            radius=3.5 * u.deg,
+            coordinates=gal_coord,
+            radius=2.2 * u.deg,
             Tmag=[7.0, 11.5],
             rad=[0.3, 1.6],
             objType="STAR"
         )
         tic_ids = [str(x) for x in tic_table["ID"]]
         np.random.shuffle(tic_ids)
-        print(f"  -> Loaded {len(tic_ids)} verified bright dwarf stars! Starting rapid scan...\n")
+        print(f"  -> Locked onto {len(tic_ids)} verified bright dwarf stars! Scanning...\n")
 
         for tic_id in tic_ids:
             if tic_id in scanned_tics:
@@ -65,7 +70,7 @@ while True:
             scanned_tics.add(tic_id)
             total_scanned += 1
 
-            print(f"[#{total_scanned}] Checking Dwarf Star TIC {tic_id}...")
+            print(f"[#{total_scanned}] Checking Dwarf Star TIC {tic_id} ({zone_label})...")
             search_result = lk.search_lightcurve(f"TIC {tic_id}", mission="TESS", author=("SPOC", "QLP", "TESS-SPOC"))
 
             if len(search_result) == 0:
@@ -84,7 +89,8 @@ while True:
             cadence_days = float(np.nanmedian(np.diff(lc.time.value)))
             adaptive_bin = max(0.015, cadence_days * 1.8)
 
-            trial_periods = np.linspace(0.8, 12.0, 2500)
+            # Expanded orbital period range: 0.5 to 20.0 days
+            trial_periods = np.linspace(0.5, 20.0, 3000)
             bls = lc.to_periodogram(method="bls", period=trial_periods, frequency_factor=500)
 
             best_period = float(bls.period_at_max_power.value)
@@ -96,14 +102,12 @@ while True:
             in_transit_pts = np.sum(np.abs(lc_fold.phase.value) < 0.04)
             baseline_pts = np.sum((np.abs(lc_fold.phase.value) >= 0.08) & (np.abs(lc_fold.phase.value) <= 0.25))
 
-            if max_power > 75 and (0.04 <= best_depth <= 2.5) and in_transit_pts >= 6 and baseline_pts >= 30:
-                # Filter 1: Flat Baseline Check (Rejects wavy stellar rotation modulation)
+            if max_power > 55 and (0.04 <= best_depth <= 2.5) and in_transit_pts >= 6 and baseline_pts >= 30:
                 baseline_flux = lc_fold[(np.abs(lc_fold.phase.value) >= 0.08) & (np.abs(lc_fold.phase.value) <= 0.25)].flux.value
                 if np.nanstd(baseline_flux) > (best_depth / 100.0) * 0.45:
                     print(f"  -> Skipped Stellar Rotation Wave (Baseline not flat).\n")
                     continue
 
-                # Filter 2: Strict Odd vs Even Depth Consistency Check (<= 1.25 ratio)
                 odd_flux = lc_fold[(lc_fold.even_mask == False) & (np.abs(lc_fold.phase.value) < 0.03)].flux.value
                 even_flux = lc_fold[(lc_fold.even_mask == True) & (np.abs(lc_fold.phase.value) < 0.03)].flux.value
                 if len(odd_flux) < 3 or len(even_flux) < 3:
@@ -123,7 +127,7 @@ while True:
 
                 play_discovery_alarm()
                 exofop_url = f"https://caltech.edu{tic_id}"
-                print(f"  [!!!] UNCLAIMED PLANET CANDIDATE: TIC {tic_id} | P = {best_period:.4f} d | Depth = {best_depth:.2f}% | Power = {max_power:.1f}")
+                print(f"  [!!!] UNCLAIMED PLANET CANDIDATE ({zone_label}): TIC {tic_id} | P = {best_period:.4f} d | Depth = {best_depth:.2f}% | Power = {max_power:.1f}")
 
                 fig, axes = plt.subplots(2, 2, figsize=(14, 10))
                 y_min = max(0.95, 1.0 - (best_depth / 100.0) * 2.5)
@@ -134,7 +138,7 @@ while True:
                 axes[0, 0].plot(lc_bin.phase.value, lc_bin.flux.value, color="crimson", marker="o", markersize=4, lw=1.8, label=f"Transit (P={best_period:.4f}d)")
                 axes[0, 0].set_xlim(-0.30, 0.30)
                 axes[0, 0].set_ylim(y_min, y_max)
-                axes[0, 0].set_title(f"1. Planet Candidate: TIC {tic_id} (Depth: {best_depth:.2f}%)")
+                axes[0, 0].set_title(f"1. {zone_label}: TIC {tic_id} (Depth: {best_depth:.2f}%)")
                 axes[0, 0].legend(loc="lower right", fontsize=8)
 
                 odd_bin = lc_fold[lc_fold.even_mask == False].bin(time_bin_size=adaptive_bin * 1.2)
@@ -164,13 +168,13 @@ while True:
                     axes[1, 1].text(0.5, 0.5, "Optical Survey Unavailable", ha="center", va="center")
 
                 plt.tight_layout()
-                img_name = f"PLANET_CANDIDATE_TIC_{tic_id}_S{sector}.png"
+                img_name = f"V8_CANDIDATE_TIC_{tic_id}_S{sector}.png"
                 plt.savefig(img_name, dpi=150)
                 plt.close()
 
                 with open(log_file, mode="a", newline="") as f:
                     writer = csv.writer(f)
-                    writer.writerow([f"TIC {tic_id}", "UNCLAIMED_PLANET_CANDIDATE", sector, f"{best_period:.5f}", f"{best_depth:.3f}%", f"{best_t0:.5f}", f"{max_power:.2f}", exofop_url])
+                    writer.writerow([f"TIC {tic_id}", f"UNCLAIMED_{zone_label.replace(' ', '_')}", sector, f"{best_period:.5f}", f"{best_depth:.3f}%", f"{best_t0:.5f}", f"{max_power:.2f}", exofop_url])
 
                 print(f"  -> [SAVED] {img_name} & logged to {log_file}\n")
             else:
@@ -182,5 +186,5 @@ while True:
         print("\n=== SCAN STOPPED BY USER ===")
         break
     except Exception as e:
-        print(f"  -> Retrying catalog fetch: {e}\n")
+        print(f"  -> Retrying sweep: {e}\n")
         time.sleep(1)
