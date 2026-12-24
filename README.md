@@ -1,70 +1,75 @@
-🔭 Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V9.2)
+# 🔭 Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V9.2)
 
-"Sooner or later, either we find them or they find us."
-An autonomous Python transit-detection and false-positive vetting pipeline designed to sweep raw NASA TESS (Transiting Exoplanet Survey Satellite) light curves directly from the MAST archive, perform Box Least Squares (BLS) periodicity searches, and automatically filter out stellar rotation waves and deep eclipsing binaries.
-Developed and maintained by Hendika Arif M. (@masend1 / ExoFOP-TESS: arifm), Independent Exoplanet Researcher & Citizen Scientist.
+> *"Sooner or later, either we find them or they find us."*
 
-🌟 Featured Uncataloged Candidates (Logged on NASA/Caltech ExoFOP-TESS)
+An autonomous Python transit-detection and false-positive vetting pipeline designed to sweep raw **NASA TESS** (*Transiting Exoplanet Survey Satellite*) light curves directly from the **MAST** archive, perform **Box Least Squares (BLS)** periodicity searches, and automatically filter out stellar rotation waves and deep eclipsing binaries.
 
-Both candidates below were detected from recent TESS sectors with 0 TOIs and 0 CTOIs at the time of discovery, vetted for flat out-of-transit baselines and odd/even transit depth consistency, and officially logged on ExoFOP-TESS and Planet Hunters TESS:
+Developed and maintained by **Hendika Arif M.** (`@masend1` / ExoFOP-TESS: `arifm`), Independent Exoplanet Researcher & Citizen Scientist.
 
-TIC ID	TESS Sector	Orbital Period (P)	Transit Depth	Est. Radius (\(R_{p}\))	ExoFOP-TESS Status	Community Discussion
-TIC 78712480
-	Sector 90	3.9022 d	~1.45%	~1.85 R_Jup	Logged (data tag 488631)	Planet Hunters TESS #4210517
-TIC 142607687
-	Sector 87	2.0996 d	~2.10%	~2.30 R_Jup	Logged (data tag 488732)	Planet Hunters TESS #4210726
+---
 
-🌟 Featured Uncataloged Candidates (Logged on NASA/Caltech ExoFOP-TESS)Export to Sheets
+## 🌟 Featured Uncataloged Candidates (Logged on NASA/Caltech ExoFOP-TESS)
 
-📊 4-Panel Vetting Plots
+Both candidates below were detected from recent TESS sectors with **0 TOIs** and **0 CTOIs** at the time of discovery, vetted for flat out-of-transit baselines and odd/even transit depth consistency, and officially logged on **ExoFOP-TESS** and **Planet Hunters TESS**:
 
+| TIC ID | TESS Sector | Orbital Period (P) | Transit Depth | Est. Radius | ExoFOP-TESS Status | Community Discussion |
+| :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| **[TIC 78712480](https://caltech.edu)** | Sector 90 | `3.9022 d` | `~1.45%` | `~1.85 R_Jup` | Logged (`data tag 488631`) | [Planet Hunters TESS #4210517](https://zooniverse.org) |
+| **[TIC 142607687](https://caltech.edu)** | Sector 87 | `2.0996 d` | `~2.10%` | `~2.30 R_Jup` | Logged (`data tag 488732`) | [Planet Hunters TESS #4210726](https://zooniverse.org) |
 
-1. TIC 78712480 (Sector 90 — Outer Galactic Sky)
+### 📊 4-Panel Vetting Plots
 
+#### 1. TIC 78712480 (Sector 90 — Outer Galactic Sky)
+![TIC 78712480 Vetting Plot](https://githubusercontent.com)
 
-2. TIC 142607687 (Sector 87 — Milky Way Plane)
+#### 2. TIC 142607687 (Sector 87 — Milky Way Plane)
+![TIC 142607687 Vetting Plot](https://githubusercontent.com)
 
+---
 
-⚙️ Key Features of bls_exoplanet_hunter.py (V9.2)
+## ⚙️ Key Features of `bls_exoplanet_hunter.py` (V9.2)
 
-• Multi-Region Autonomous Sky Sweep: Alternates across both the Milky Way Plane and Outer Galactic Sky, targeting bright dwarf stars (\(T_{\text{mag}} \in [7.0, 12.5]\), \(T_{\text{eff}} \in [3000, 6800]\text{ K}\), \(\log g \ge 4.0\)).
-• 45-Second Network Timeout & Auto-Retry Guard: Prevents stalled MAST downloads from freezing overnight runs while automatically recovering from transient network interruptions.
-• 5-Stage Automated Vetting Gate:
-	1. Outlier & Trend Cleaning: Removes cosmic-ray outliers and flattens stellar variability (window_length=101).
-	2. BLS Periodogram Search: Evaluates 2,500 trial periods between 0.5 and 20.0 days.
-	3. Flat Baseline & Center-vs-Wings Contrast: Rejects sinusoidal stellar rotation waves and flat artifact dips.
-	4. Strict Odd-vs-Even Transit Depth Ratio (≤ 1.25): Eliminates obvious eclipsing binaries with mismatched primary/secondary eclipse depths.
-	5. Live NASA Exoplanet Archive Cross-Match: Queries the official pscomppars table via astroquery to discard already confirmed planets (DISCOVERY) and flag uncataloged signals (UNCLAIMED).
-• 4-Panel Diagnostic Report & CSV Logging: Automatically generates a 4-panel vetting figure (Phase-Folded Transit, Odd vs Even Comparison, TESS Target Pixel Frame, and DSS2 Optical Sky Survey) and appends parameters to unclaimed_candidates_log.csv.
+- **Multi-Region Autonomous Sky Sweep:** Alternates across both the **Milky Way Plane** and **Outer Galactic Sky**, targeting bright dwarf stars (`Tmag` 7.0–12.5, `Teff` 3000–6800 K, `log(g)` >= 4.0).
+- **45-Second Network Timeout & Auto-Retry Guard:** Prevents stalled MAST downloads from freezing overnight runs while automatically recovering from transient network interruptions.
+- **5-Stage Automated Vetting Gate:**
+  1. **Outlier & Trend Cleaning:** Removes cosmic-ray outliers and flattens stellar variability (`window_length=101`).
+  2. **BLS Periodogram Search:** Evaluates 2,500 trial periods between `0.5` and `20.0` days.
+  3. **Flat Baseline & Center-vs-Wings Contrast:** Rejects sinusoidal stellar rotation waves and flat artifact dips.
+  4. **Strict Odd-vs-Even Transit Depth Ratio (<= 1.25):** Eliminates obvious eclipsing binaries with mismatched primary/secondary eclipse depths.
+  5. **Live NASA Exoplanet Archive Cross-Match:** Queries the official `pscomppars` table via `astroquery` to discard already confirmed planets (`DISCOVERY`) and flag uncataloged signals (`UNCLAIMED`).
+- **4-Panel Diagnostic Report & CSV Logging:** Automatically generates a 4-panel vetting figure and appends parameters to `unclaimed_candidates_log.csv`.
 
-🚀 Quick Start (Run on Any PC)
+---
 
+## 🚀 Quick Start (Run on Any PC)
 
-1. Clone the Repository
-
-bash
-git clone https://github.com/masend1/riset-nasa.git
+### 1. Clone the Repository
+```bash
+git clone https://github.com
 cd riset-nasa
-Use code with caution.
+```
 
-2. Install Dependencies (Python 3.10+)
-
-bash
+### 2. Install Dependencies (Python 3.10+)
+```bash
 pip install lightkurve astropy astroquery numpy matplotlib requests
-Use code with caution.
+```
 
-3. Start the Automated Hunter
-
-bash
+### 3. Start the Automated Hunter
+```bash
 python bls_exoplanet_hunter.py
-Use code with caution.
+```
 
-☕ Support This Independent Research
+---
+
+## ☕ Support This Independent Research
 
 Running continuous light-curve sweeps, data analysis, and independent citizen science from Indonesia takes time, electricity, and computing resources. If you find this pipeline or its candidate discoveries useful, you can support the project via:
-• SociaBuzz Tribe (International & Indonesia): https://sociabuzz.com/yokenn19/tribe
-• Or click the Sponsor button at the top of this GitHub repository.
 
-📜 Disclaimer
+- **SociaBuzz Tribe (International & Indonesia):** [https://sociabuzz.com](https://sociabuzz.com)
+- Or click the **Sponsor** button at the top of this GitHub repository.
 
-All flagged signals in unclaimed_candidates_log.csv and the plots above represent unconfirmed transit candidates intended for community vetting, centroid analysis, and ground-based follow-up observations.
+---
+
+## 📜 Disclaimer
+
+All flagged signals in `unclaimed_candidates_log.csv` and the plots above represent **unconfirmed transit candidates** intended for community vetting, centroid analysis, and ground-based follow-up observations.
