@@ -20,10 +20,10 @@ Both candidates below were detected from recent TESS sectors with **0 TOIs** and
 ### 📊 4-Panel Vetting Plots
 
 #### 1. TIC 78712480 (Sector 90 — Outer Galactic Sky)
-![TIC 78712480 Vetting Plot](https://githubusercontent.com)
+![TIC 78712480 Vetting Plot](V9_CANDIDATE_TIC_78712480_S90.png)
 
 #### 2. TIC 142607687 (Sector 87 — Milky Way Plane)
-![TIC 142607687 Vetting Plot](https://githubusercontent.com)
+![TIC 142607687 Vetting Plot](V9_CANDIDATE_TIC_142607687_S87.png)
 
 ---
 
