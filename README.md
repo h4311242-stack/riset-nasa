@@ -14,9 +14,9 @@ All three candidates below were detected from recent TESS sectors with **0 TOIs*
 
 | TIC ID | Host Star Type | TESS Sector | Orbital Period (P) | Transit Depth | Est. Radius | ExoFOP-TESS Status | Community Discussion |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| **[TIC 286204798](https://caltech.edu286204798)** | Solar-Type (`Tmag 10.62`, `5879 K`) | Sector 83 | `3.4184 d` | `~1.93%` | `~1.73 R_Jup` | Logged (`data tag 488776`) | [Planet Hunters TESS #4210772](https://zooniverse.org4210772) |
-| **[TIC 142607687](https://caltech.edu142607687)** | F-Type (`Tmag 11.48`, `6264 K`) | Sector 87 | `2.0996 d` | `~2.10%` | `~2.30 R_Jup` | Logged (`data tag 488732`) | [Planet Hunters TESS #4210726](https://zooniverse.org4210726) |
-| **[TIC 78712480](https://caltech.edu78712480)** | F-Type (`1.42 R_Sun`) | Sector 90 | `3.9022 d` | `~1.45%` | `~1.85 R_Jup` | Logged (`data tag 488631`) | [Planet Hunters TESS #4210517](https://zooniverse.org4210517) |
+| **[TIC 286204798](https://exofop.ipac.caltech.edu/tess/target.php?id=286204798)** | Solar-Type (`Tmag 10.62`, `5879 K`) | Sector 83 | `3.4184 d` | `~1.93%` | `~1.73 R_Jup` | Logged (`data tag 488776`) | [Planet Hunters TESS #4210772](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4210772) |
+| **[TIC 142607687](https://exofop.ipac.caltech.edu/tess/target.php?id=142607687)** | F-Type (`Tmag 11.48`, `6264 K`) | Sector 87 | `2.0996 d` | `~2.10%` | `~2.30 R_Jup` | Logged (`data tag 488732`) | [Planet Hunters TESS #4210726](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4210726) |
+| **[TIC 78712480](https://exofop.ipac.caltech.edu/tess/target.php?id=78712480)** | F-Type (`1.42 R_Sun`) | Sector 90 | `3.9022 d` | `~1.45%` | `~1.85 R_Jup` | Logged (`data tag 488631`) | [Planet Hunters TESS #4210517](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4210517) |
 
 ### 4-Panel Vetting Plots
 
@@ -77,6 +77,9 @@ Running continuous light-curve sweeps, data analysis, and independent citizen sc
 ## Disclaimer
 
 All flagged signals in `unclaimed_candidates_log.csv` and the plots above represent **unconfirmed transit candidates** intended for community vetting, centroid analysis, and ground-based follow-up observations.
+
+
+
 
 
 
