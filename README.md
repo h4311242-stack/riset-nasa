@@ -65,7 +65,7 @@ python bls_exoplanet_hunter.py
 
 Running continuous light-curve sweeps, data analysis, and independent citizen science from Indonesia takes time, electricity, and computing resources. If you find this pipeline or its candidate discoveries useful, you can support the project via:
 
-- **SociaBuzz Tribe (International & Indonesia):** [https://sociabuzz.com](https://sociabuzz.com)
+- **SociaBuzz Tribe (International & Indonesia):** [https://sociabuzz.com/yokenn19/tribe]
 - Or click the **Sponsor** button at the top of this GitHub repository.
 
 ---
