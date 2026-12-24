@@ -1,117 +1,99 @@
-<svg width="1000" height="310" viewBox="0 0 1000 310" xmlns="http://www.w3.org/2000/svg">
+<svg width="1000" height="300" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Deep Pitch-Black Space With Subtle Warm Photon Scatter Only Near Center -->
-    <radialGradient id="tightPhotonScatter" cx="50%" cy="43%" r="24%">
-      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.35" />
-      <stop offset="50%" stop-color="#d97706" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#010103" stop-opacity="0" />
+    <!-- Deep Space Subtle Nebula & Starlight Gradient -->
+    <radialGradient id="deepCosmos" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="#05070e" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#020308" stop-opacity="1" />
     </radialGradient>
 
-    <!-- Relativistic Doppler-Beamed Accretion Disk (Blazing White-Gold Left, Deep Amber Right) -->
-    <linearGradient id="gargantuaDisk" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#9a3412" stop-opacity="0" />
-      <stop offset="15%" stop-color="#f59e0b" stop-opacity="0.6" />
-      <stop offset="33%" stop-color="#ffffff" stop-opacity="1" />
-      <stop offset="50%" stop-color="#fef3c7" stop-opacity="0.98" />
-      <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.7" />
-      <stop offset="88%" stop-color="#9a3412" stop-opacity="0.3" />
-      <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" />
+    <!-- Subtle Planetary Horizon Arc Glow -->
+    <linearGradient id="horizonArc" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="25%" stop-color="#7dd3fc" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.85" />
+      <stop offset="75%" stop-color="#7dd3fc" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
     </linearGradient>
 
-    <!-- Gravitational Lensing Arch Gradient (Brightest at Inner Photon Ring, Fading Smoothly Outward) -->
-    <radialGradient id="upperLensing" cx="50%" cy="62%" r="55%">
-      <stop offset="48%" stop-color="#ffffff" stop-opacity="1" />
-      <stop offset="62%" stop-color="#fde68a" stop-opacity="0.92" />
-      <stop offset="78%" stop-color="#f59e0b" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#9a3412" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="lowerLensing" cx="50%" cy="38%" r="55%">
-      <stop offset="48%" stop-color="#fef3c7" stop-opacity="0.95" />
-      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.7" />
-      <stop offset="82%" stop-color="#b45309" stop-opacity="0.3" />
-      <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" />
-    </radialGradient>
-
-    <filter id="plasmaBlur" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4.5" />
-    </filter>
-
-    <filter id="wideAura" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="9" />
+    <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
     </filter>
 
     <style>
-      .title { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: 28px; fill: #f8fafc; letter-spacing: 15px; }
-      .sub { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; fill: #fbbf24; letter-spacing: 5px; opacity: 0.9; }
-      .coord { font-family: 'Consolas', monospace; font-size: 10px; fill: #57534e; letter-spacing: 2px; }
+      .title { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 200; font-size: 34px; fill: #f8fafc; letter-spacing: 16px; }
+      .sub { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 11px; fill: #94a3b8; letter-spacing: 6px; }
+      .quote { font-family: 'Georgia', 'Times New Roman', serif; font-style: italic; font-size: 17px; fill: #e2e8f0; letter-spacing: 1.5px; }
+      .meta { font-family: 'Consolas', monospace; font-size: 10px; fill: #475569; letter-spacing: 2.5px; }
     </style>
   </defs>
 
-  <!-- Pure Pitch-Black Space Background -->
-  <rect width="1000" height="310" fill="#010103" rx="8" />
-  <rect width="1000" height="310" fill="url(#tightPhotonScatter)" rx="8" />
-  <rect x="1" y="1" width="998" height="308" fill="none" stroke="#1c1917" stroke-width="1" rx="8" />
+  <!-- Deep Space Canvas -->
+  <rect width="1000" height="300" fill="#020308" rx="10" />
+  <rect width="1000" height="300" fill="url(#deepCosmos)" rx="10" />
+  <rect x="1" y="1" width="998" height="298" fill="none" stroke="#1e293b" stroke-width="1" rx="10" />
 
-  <!-- Dense Twinkling Starfield -->
+  <!-- Rich Twinkling Starfield (Multi-Scale Stars) -->
   <g fill="#ffffff">
-    <circle cx="48" cy="38" r="1.2"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.2s" repeatCount="indefinite"/></circle>
-    <circle cx="92" cy="145" r="1.5"><animate attributeName="opacity" values="0.85;0.15;0.85" dur="5.6s" repeatCount="indefinite"/></circle>
-    <circle cx="128" cy="245" r="1.0"><animate attributeName="opacity" values="0.15;0.75;0.15" dur="3.8s" repeatCount="indefinite"/></circle>
-    <circle cx="174" cy="72" r="1.3"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="6.1s" repeatCount="indefinite"/></circle>
-    <circle cx="215" cy="188" r="0.9"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="4.7s" repeatCount="indefinite"/></circle>
-    <circle cx="262" cy="42" r="1.2"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.2s" repeatCount="indefinite"/></circle>
-    <circle cx="295" cy="222" r="1.5"><animate attributeName="opacity" values="0.9;0.15;0.9" dur="6.4s" repeatCount="indefinite"/></circle>
-    <circle cx="338" cy="96" r="0.9"><animate attributeName="opacity" values="0.1;0.7;0.1" dur="4.0s" repeatCount="indefinite"/></circle>
-    <circle cx="372" cy="28" r="1.1"><animate attributeName="opacity" values="0.75;0.2;0.75" dur="4.9s" repeatCount="indefinite"/></circle>
-    <circle cx="628" cy="30" r="1.2"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.1s" repeatCount="indefinite"/></circle>
-    <circle cx="672" cy="88" r="0.9"><animate attributeName="opacity" values="0.8;0.15;0.8" dur="4.3s" repeatCount="indefinite"/></circle>
-    <circle cx="715" cy="218" r="1.4"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="6.0s" repeatCount="indefinite"/></circle>
-    <circle cx="758" cy="48" r="1.1"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="4.6s" repeatCount="indefinite"/></circle>
-    <circle cx="805" cy="176" r="1.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="6.7s" repeatCount="indefinite"/></circle>
-    <circle cx="848" cy="64" r="1.0"><animate attributeName="opacity" values="0.7;0.15;0.7" dur="3.9s" repeatCount="indefinite"/></circle>
-    <circle cx="888" cy="238" r="1.3"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.4s" repeatCount="indefinite"/></circle>
-    <circle cx="928" cy="112" r="1.1"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="4.8s" repeatCount="indefinite"/></circle>
-    <circle cx="962" cy="44" r="1.2"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.7s" repeatCount="indefinite"/></circle>
+    <circle cx="52" cy="36" r="1.1"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="88" cy="112" r="0.8"><animate attributeName="opacity" values="0.7;0.15;0.7" dur="5.8s" repeatCount="indefinite"/></circle>
+    <circle cx="124" cy="242" r="1.4" filter="url(#starGlow)"><animate attributeName="opacity" values="0.3;1;0.3" dur="6.2s" repeatCount="indefinite"/></circle>
+    <circle cx="158" cy="68" r="1.0"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="4.1s" repeatCount="indefinite"/></circle>
+    <circle cx="195" cy="176" r="0.7"><animate attributeName="opacity" values="0.15;0.75;0.15" dur="5.0s" repeatCount="indefinite"/></circle>
+    <circle cx="232" cy="44" r="1.3"><animate attributeName="opacity" values="0.25;0.9;0.25" dur="6.7s" repeatCount="indefinite"/></circle>
+    <circle cx="268" cy="215" r="0.9"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.4s" repeatCount="indefinite"/></circle>
+    <circle cx="305" cy="94" r="1.5" fill="#bae6fd" filter="url(#starGlow)"><animate attributeName="opacity" values="0.35;1;0.35" dur="5.5s" repeatCount="indefinite"/></circle>
+    <circle cx="342" cy="264" r="0.8"><animate attributeName="opacity" values="0.1;0.65;0.1" dur="3.9s" repeatCount="indefinite"/></circle>
+    <circle cx="385" cy="32" r="1.1"><animate attributeName="opacity" values="0.9;0.25;0.9" dur="5.2s" repeatCount="indefinite"/></circle>
+    <circle cx="430" cy="74" r="0.7"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="4.8s" repeatCount="indefinite"/></circle>
+    <circle cx="478" cy="28" r="1.2"><animate attributeName="opacity" values="0.75;0.15;0.75" dur="6.0s" repeatCount="indefinite"/></circle>
+    <circle cx="535" cy="40" r="0.9"><animate attributeName="opacity" values="0.15;0.85;0.15" dur="4.3s" repeatCount="indefinite"/></circle>
+    <circle cx="585" cy="76" r="1.3" fill="#fef3c7"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="5.9s" repeatCount="indefinite"/></circle>
+    <circle cx="628" cy="34" r="0.8"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="4.6s" repeatCount="indefinite"/></circle>
+    <circle cx="675" cy="92" r="1.5" filter="url(#starGlow)"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="6.4s" repeatCount="indefinite"/></circle>
+    <circle cx="718" cy="252" r="1.0"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.9s" repeatCount="indefinite"/></circle>
+    <circle cx="755" cy="54" r="1.2"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="5.3s" repeatCount="indefinite"/></circle>
+    <circle cx="798" cy="184" r="0.8"><animate attributeName="opacity" values="0.75;0.15;0.75" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="835" cy="70" r="1.4" fill="#bae6fd" filter="url(#starGlow)"><animate attributeName="opacity" values="0.35;1;0.35" dur="6.8s" repeatCount="indefinite"/></circle>
+    <circle cx="875" cy="228" r="1.1"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="5.1s" repeatCount="indefinite"/></circle>
+    <circle cx="912" cy="118" r="0.9"><animate attributeName="opacity" values="0.15;0.8;0.15" dur="4.7s" repeatCount="indefinite"/></circle>
+    <circle cx="948" cy="46" r="1.3"><animate attributeName="opacity" values="0.9;0.25;0.9" dur="5.7s" repeatCount="indefinite"/></circle>
+    <circle cx="968" cy="196" r="0.8"><animate attributeName="opacity" values="0.2;0.75;0.2" dur="4.0s" repeatCount="indefinite"/></circle>
   </g>
 
-  <!-- AUTHENTIC INTERSTELLAR GARGANTUA BLACK HOLE (CENTERED AT 500, 132) -->
-  <g transform="rotate(-4 500 132)">
-    <!-- 1. Upper Relativistic Warped Disk Arch (Flared Bell Shape Merging Into Disk) -->
-    <path d="M 385 132 C 405 42, 595 42, 615 132 Z" fill="url(#upperLensing)" filter="url(#plasmaBlur)" />
-    <path d="M 398 132 C 415 52, 585 52, 602 132 Z" fill="url(#upperLensing)" />
+  <!-- Minimalist Astronomy Orbital Horizon & Subtle Transiting Exoplanet Dot -->
+  <path d="M 160 154 Q 500 132 840 154" fill="none" stroke="url(#horizonArc)" stroke-width="1.2" />
+  <circle cx="500" cy="143" r="2.2" fill="#e0f2fe" filter="url(#starGlow)">
+    <animate attributeName="cx" values="260;740;260" dur="22s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="149;149;149" dur="22s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;0.95;0.95;0" dur="22s" repeatCount="indefinite" />
+  </circle>
 
-    <!-- 2. Lower Secondary Lensed Under-Arch -->
-    <path d="M 402 132 C 420 208, 580 208, 598 132 Z" fill="url(#lowerLensing)" filter="url(#plasmaBlur)" />
-    <path d="M 412 132 C 428 198, 572 198, 588 132 Z" fill="url(#lowerLensing)" />
+  <!-- Subtle Corner Astronomy Telemetry -->
+  <text x="28" y="28" class="meta">TESS // DEEP SKY SURVEY</text>
+  <text x="815" y="28" class="meta">PIPELINE // V9.2</text>
 
-    <!-- 3. Soft Equatorial Corona -->
-    <ellipse cx="500" cy="132" rx="340" ry="16" fill="url(#gargantuaDisk)" opacity="0.45" filter="url(#wideAura)" />
+  <!-- Clean Minimalist Title -->
+  <text x="508" y="116" text-anchor="middle" class="title">NASA • TESS • HUNTER</text>
+  <text x="503" y="178" text-anchor="middle" class="sub">AUTONOMOUS EXOPLANET DETECTION PIPELINE</text>
 
-    <!-- 4. Pitch-Black Event Horizon Shadow (Directly Touching Inner Lensed Light — Zero Gap!) -->
-    <circle cx="500" cy="132" r="64" fill="#000000" />
-    <!-- Ultra-Thin Relativistic Photon Ring Hugging Shadow Edge -->
-    <circle cx="500" cy="132" r="64.5" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.9" />
+  <!-- Ultra-Smooth, Slow Cinematic Cross-Fade Quotes (24s Total Cycle, 8s Each) -->
+  <text x="500" y="232" text-anchor="middle" class="quote" opacity="0">
+    "Sooner or later, either we find them or they find us."
+    <animate attributeName="opacity" values="0;1;1;0;0;0;0;0;0;0" keyTimes="0;0.08;0.26;0.34;0.4;0.5;0.6;0.7;0.85;1" dur="24s" repeatCount="indefinite" />
+  </text>
 
-    <!-- 5. Blazing Foreground Accretion Disk Passing Directly Across Event Horizon -->
-    <path d="M 155 132 Q 500 144 845 132" fill="none" stroke="url(#gargantuaDisk)" stroke-width="13" filter="url(#plasmaBlur)" />
-    <path d="M 180 132 Q 500 141 820 132" fill="none" stroke="#ffffff" stroke-width="4.5" opacity="0.96" />
-    <!-- Animated High-Velocity Plasma Streams -->
-    <path d="M 205 131 Q 500 139 795 131" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="80 20 30 15">
-      <animate attributeName="stroke-dashoffset" from="0" to="-290" dur="3.8s" repeatCount="indefinite" />
-    </path>
-    <path d="M 230 134 Q 500 143 770 134" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="45 25 18 20">
-      <animate attributeName="stroke-dashoffset" from="0" to="-216" dur="2.7s" repeatCount="indefinite" />
-    </path>
-  </g>
+  <text x="500" y="232" text-anchor="middle" class="quote" opacity="0">
+    Hunting Uncataloged Worlds in Raw NASA TESS Data
+    <animate attributeName="opacity" values="0;0;0;0;1;1;0;0;0;0" keyTimes="0;0.25;0.34;0.35;0.42;0.60;0.68;0.75;0.9;1" dur="24s" repeatCount="indefinite" />
+  </text>
 
-  <!-- Telemetry Corners -->
-  <text x="26" y="28" class="coord">SINGULARITY // GARGANTUA-TESS</text>
-  <text x="795" y="28" class="coord">STATUS // AUTONOMOUS</text>
-  <text x="26" y="292" class="coord">RA/DEC DEEP SKY SWEEP</text>
-  <text x="815" y="292" class="coord">PIPELINE // V9.2</text>
-
-  <!-- Clean Cinematic Title Below Gargantua -->
-  <text x="507" y="256" text-anchor="middle" class="title">NASA • TESS • HUNTER</text>
-  <text x="503" y="280" text-anchor="middle" class="sub">AUTONOMOUS EXOPLANET DETECTION PIPELINE</text>
+  <text x="500" y="232" text-anchor="middle" class="quote" opacity="0">
+    Independent Exoplanet Research by Hendika Arif M.
+    <animate attributeName="opacity" values="0;0;0;0;0;0;1;1;0;0" keyTimes="0;0.3;0.5;0.68;0.75;0.76;0.82;0.94;1;1" dur="24s" repeatCount="indefinite" />
+  </text>
 </svg>
