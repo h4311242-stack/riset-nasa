@@ -1,39 +1,44 @@
 <svg width="1000" height="310" viewBox="0 0 1000 310" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Tight Relativistic Halo Only Around Gargantua (Deep Pitch-Black Space Around It) -->
-    <radialGradient id="tightHalo" cx="50%" cy="43%" r="22%">
-      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.45" />
-      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.22" />
-      <stop offset="80%" stop-color="#78350f" stop-opacity="0.06" />
+    <!-- Deep Pitch-Black Space With Subtle Warm Photon Scatter Only Near Center -->
+    <radialGradient id="tightPhotonScatter" cx="50%" cy="43%" r="24%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.12" />
       <stop offset="100%" stop-color="#010103" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Relativistic Doppler-Beamed Accretion Disk (Brighter Left Side Approaching Viewer) -->
-    <linearGradient id="relativisticDisk" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#d97706" stop-opacity="0" />
-      <stop offset="12%" stop-color="#f59e0b" stop-opacity="0.65" />
-      <stop offset="32%" stop-color="#ffffff" stop-opacity="1" />
+    <!-- Relativistic Doppler-Beamed Accretion Disk (Blazing White-Gold Left, Deep Amber Right) -->
+    <linearGradient id="gargantuaDisk" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#9a3412" stop-opacity="0" />
+      <stop offset="15%" stop-color="#f59e0b" stop-opacity="0.6" />
+      <stop offset="33%" stop-color="#ffffff" stop-opacity="1" />
       <stop offset="50%" stop-color="#fef3c7" stop-opacity="0.98" />
-      <stop offset="72%" stop-color="#f59e0b" stop-opacity="0.72" />
-      <stop offset="90%" stop-color="#9a3412" stop-opacity="0.35" />
+      <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.7" />
+      <stop offset="88%" stop-color="#9a3412" stop-opacity="0.3" />
       <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" />
     </linearGradient>
 
-    <!-- Gravitational Lensing Arch Gradient (Top & Bottom Warped Disk) -->
-    <radialGradient id="warpedHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="66%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="78%" stop-color="#d97706" stop-opacity="0.55" />
-      <stop offset="87%" stop-color="#fde68a" stop-opacity="0.92" />
-      <stop offset="93%" stop-color="#ffffff" stop-opacity="0.98" />
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    <!-- Gravitational Lensing Arch Gradient (Brightest at Inner Photon Ring, Fading Smoothly Outward) -->
+    <radialGradient id="upperLensing" cx="50%" cy="62%" r="55%">
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="62%" stop-color="#fde68a" stop-opacity="0.92" />
+      <stop offset="78%" stop-color="#f59e0b" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#9a3412" stop-opacity="0" />
     </radialGradient>
 
-    <filter id="glowSoft" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3" />
+    <radialGradient id="lowerLensing" cx="50%" cy="38%" r="55%">
+      <stop offset="48%" stop-color="#fef3c7" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.7" />
+      <stop offset="82%" stop-color="#b45309" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="plasmaBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" />
     </filter>
 
-    <filter id="glowWide" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="6.5" />
+    <filter id="wideAura" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" />
     </filter>
 
     <style>
@@ -43,21 +48,21 @@
     </style>
   </defs>
 
-  <!-- Pure Pitch-Black Deep Space Background -->
+  <!-- Pure Pitch-Black Space Background -->
   <rect width="1000" height="310" fill="#010103" rx="8" />
-  <rect width="1000" height="310" fill="url(#tightHalo)" rx="8" />
+  <rect width="1000" height="310" fill="url(#tightPhotonScatter)" rx="8" />
   <rect x="1" y="1" width="998" height="308" fill="none" stroke="#1c1917" stroke-width="1" rx="8" />
 
-  <!-- Dense Twinkling Starfield Across the Pitch-Black Void -->
+  <!-- Dense Twinkling Starfield -->
   <g fill="#ffffff">
-    <circle cx="48" cy="38" r="1.1"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.2s" repeatCount="indefinite"/></circle>
-    <circle cx="92" cy="145" r="1.4"><animate attributeName="opacity" values="0.8;0.1;0.8" dur="5.6s" repeatCount="indefinite"/></circle>
+    <circle cx="48" cy="38" r="1.2"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="92" cy="145" r="1.5"><animate attributeName="opacity" values="0.85;0.15;0.85" dur="5.6s" repeatCount="indefinite"/></circle>
     <circle cx="128" cy="245" r="1.0"><animate attributeName="opacity" values="0.15;0.75;0.15" dur="3.8s" repeatCount="indefinite"/></circle>
     <circle cx="174" cy="72" r="1.3"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="6.1s" repeatCount="indefinite"/></circle>
     <circle cx="215" cy="188" r="0.9"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="4.7s" repeatCount="indefinite"/></circle>
     <circle cx="262" cy="42" r="1.2"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.2s" repeatCount="indefinite"/></circle>
     <circle cx="295" cy="222" r="1.5"><animate attributeName="opacity" values="0.9;0.15;0.9" dur="6.4s" repeatCount="indefinite"/></circle>
-    <circle cx="338" cy="96" r="0.8"><animate attributeName="opacity" values="0.1;0.65;0.1" dur="4.0s" repeatCount="indefinite"/></circle>
+    <circle cx="338" cy="96" r="0.9"><animate attributeName="opacity" values="0.1;0.7;0.1" dur="4.0s" repeatCount="indefinite"/></circle>
     <circle cx="372" cy="28" r="1.1"><animate attributeName="opacity" values="0.75;0.2;0.75" dur="4.9s" repeatCount="indefinite"/></circle>
     <circle cx="628" cy="30" r="1.2"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.1s" repeatCount="indefinite"/></circle>
     <circle cx="672" cy="88" r="0.9"><animate attributeName="opacity" values="0.8;0.15;0.8" dur="4.3s" repeatCount="indefinite"/></circle>
@@ -70,31 +75,33 @@
     <circle cx="962" cy="44" r="1.2"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.7s" repeatCount="indefinite"/></circle>
   </g>
 
-  <!-- REALISTIC GARGANTUA BLACK HOLE (CENTERED AT 500, 130) -->
-  <g transform="rotate(-6 500 130)">
-    <!-- 1. Relativistic Gravitational Lensing (Upper & Lower Warped Light Rings) -->
-    <circle cx="500" cy="130" r="88" fill="url(#warpedHalo)" filter="url(#glowSoft)" />
-    <circle cx="500" cy="130" r="81" fill="none" stroke="#fef9c3" stroke-width="1.8" stroke-opacity="0.85" />
-    <circle cx="500" cy="130" r="85" fill="none" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.55" />
+  <!-- AUTHENTIC INTERSTELLAR GARGANTUA BLACK HOLE (CENTERED AT 500, 132) -->
+  <g transform="rotate(-4 500 132)">
+    <!-- 1. Upper Relativistic Warped Disk Arch (Flared Bell Shape Merging Into Disk) -->
+    <path d="M 385 132 C 405 42, 595 42, 615 132 Z" fill="url(#upperLensing)" filter="url(#plasmaBlur)" />
+    <path d="M 398 132 C 415 52, 585 52, 602 132 Z" fill="url(#upperLensing)" />
 
-    <!-- 2. Equatorial Accretion Disk Glow (Focused Tightly Along Disk Plane) -->
-    <ellipse cx="500" cy="130" rx="330" ry="13" fill="url(#relativisticDisk)" opacity="0.45" filter="url(#glowWide)" />
-    <ellipse cx="500" cy="130" rx="295" ry="8" fill="url(#relativisticDisk)" opacity="0.85" filter="url(#glowSoft)" />
+    <!-- 2. Lower Secondary Lensed Under-Arch -->
+    <path d="M 402 132 C 420 208, 580 208, 598 132 Z" fill="url(#lowerLensing)" filter="url(#plasmaBlur)" />
+    <path d="M 412 132 C 428 198, 572 198, 588 132 Z" fill="url(#lowerLensing)" />
 
-    <!-- 3. Event Horizon Shadow (Absolute Pitch-Black Core) -->
-    <circle cx="500" cy="130" r="68" fill="#000000" />
-    <!-- Razor-Thin Photon Ring Hugging the Shadow -->
-    <circle cx="500" cy="130" r="68.8" fill="none" stroke="#fffbeb" stroke-width="1.2" stroke-opacity="0.92" />
+    <!-- 3. Soft Equatorial Corona -->
+    <ellipse cx="500" cy="132" rx="340" ry="16" fill="url(#gargantuaDisk)" opacity="0.45" filter="url(#wideAura)" />
 
-    <!-- 4. Foreground Relativistic Plasma Stream Passing Over Event Horizon -->
-    <path d="M 165 130 Q 500 152 835 130" fill="none" stroke="url(#relativisticDisk)" stroke-width="10" filter="url(#glowSoft)" />
-    <path d="M 190 130 Q 500 148 810 130" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.95" />
-    <!-- Animated Fine Plasma Filaments -->
-    <path d="M 215 130 Q 500 146 785 130" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="70 22 28 18">
-      <animate attributeName="stroke-dashoffset" from="0" to="-276" dur="4.5s" repeatCount="indefinite" />
+    <!-- 4. Pitch-Black Event Horizon Shadow (Directly Touching Inner Lensed Light — Zero Gap!) -->
+    <circle cx="500" cy="132" r="64" fill="#000000" />
+    <!-- Ultra-Thin Relativistic Photon Ring Hugging Shadow Edge -->
+    <circle cx="500" cy="132" r="64.5" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.9" />
+
+    <!-- 5. Blazing Foreground Accretion Disk Passing Directly Across Event Horizon -->
+    <path d="M 155 132 Q 500 144 845 132" fill="none" stroke="url(#gargantuaDisk)" stroke-width="13" filter="url(#plasmaBlur)" />
+    <path d="M 180 132 Q 500 141 820 132" fill="none" stroke="#ffffff" stroke-width="4.5" opacity="0.96" />
+    <!-- Animated High-Velocity Plasma Streams -->
+    <path d="M 205 131 Q 500 139 795 131" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="80 20 30 15">
+      <animate attributeName="stroke-dashoffset" from="0" to="-290" dur="3.8s" repeatCount="indefinite" />
     </path>
-    <path d="M 240 132 Q 500 150 760 132" fill="none" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="42 26 14 22">
-      <animate attributeName="stroke-dashoffset" from="0" to="-208" dur="3.2s" repeatCount="indefinite" />
+    <path d="M 230 134 Q 500 143 770 134" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="45 25 18 20">
+      <animate attributeName="stroke-dashoffset" from="0" to="-216" dur="2.7s" repeatCount="indefinite" />
     </path>
   </g>
 
