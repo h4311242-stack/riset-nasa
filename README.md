@@ -1,14 +1,14 @@
-<<div align="center">
+<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,55:1c1208,100:78350f&height=210&section=header&text=NASA%20TESS%20Hunter&fontSize=54&fontColor=fbbf24&animation=fadeIn&fontAlignY=38&desc=Autonomous%20Exoplanet%20Detection%20Pipeline%20V9.2&descAlignY=58&descSize=18" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:020204,50:0c0a09,100:291505&height=190&section=header&text=N%20A%20S%20A%20%20%20T%20E%20S%20S%20%20%20H%20U%20N%20T%20E%20R&fontSize=36&fontColor=FDE68A&fontAlignY=44&animation=fadeIn&desc=AUTONOMOUS%20EXOPLANET%20DETECTION%20PIPELINE%20%E2%80%A2%20V9.2&descAlignY=66&descSize=13&stroke=78350F&strokeWidth=1" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Mono&weight=700&size=20&pause=1500&color=FBBF24&center=true&vCenter=true&width=780&lines=Sooner+or+later%2C+either+we+find+them+or+they+find+us.;Hunting+Uncataloged+Worlds+in+Raw+NASA+TESS+Data;Independent+Exoplanet+Research+by+Hendika+Arif+M." alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Montserrat&weight=300&size=19&duration=6500&pause=2500&color=E2E8F0&center=true&vCenter=true&width=820&letterSpacing=3px&lines=Sooner+or+later%2C+either+we+find+them+or+they+find+us.;Hunting+Uncataloged+Worlds+in+Raw+NASA+TESS+Data;Independent+Exoplanet+Research+by+Hendika+Arif+M." alt="Typing SVG" />
 
 <br/>
 
-<img src="https://img.shields.io/badge/NASA_TESS-Exoplanet_Hunter_V9.2-d97706?style=for-the-badge&logo=nasa&logoColor=white" />
-<img src="https://img.shields.io/badge/Uncataloged_Candidates-3_Logged-1c1917?style=for-the-badge&labelColor=b45309" />
-<img src="https://img.shields.io/badge/Python-3.10%2B-09090b?style=for-the-badge&logo=python&logoColor=fbbf24" />
+<img src="https://img.shields.io/badge/NASA_TESS-EXOPLANET_HUNTER_V9.2-09090b?style=flat-square&logo=nasa&logoColor=fbbf24&labelColor=000000" />
+<img src="https://img.shields.io/badge/UNCATALOGED_CANDIDATES-3_LOGGED-09090b?style=flat-square&labelColor=000000" />
+<img src="https://img.shields.io/badge/PYTHON-3.10%2B-09090b?style=flat-square&logo=python&logoColor=fbbf24&labelColor=000000" />
 
 </div>
 
