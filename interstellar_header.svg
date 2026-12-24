@@ -1,60 +1,102 @@
-﻿<svg width="1000" height="260" viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg">
+<svg width="1000" height="280" viewBox="0 0 1000 280" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="gargantuaGlow" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22">
-        <animate attributeName="stop-opacity" values="0.16;0.28;0.16" dur="8s" repeatCount="indefinite" />
+    <!-- Deep Space & Gargantua Relativistic Glow -->
+    <radialGradient id="nebulaGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32">
+        <animate attributeName="stop-opacity" values="0.24;0.38;0.24" dur="7s" repeatCount="indefinite" />
       </stop>
-      <stop offset="45%" stop-color="#78350f" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#020205" stop-opacity="1" />
+      <stop offset="35%" stop-color="#b45309" stop-opacity="0.16" />
+      <stop offset="70%" stop-color="#1c0d04" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#020204" stop-opacity="1" />
     </radialGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+
+    <!-- Accretion Disk Hot Plasma Gradients -->
+    <linearGradient id="accretionMain" x1="0%" y1="50%" x2="100%" y2="50%">
       <stop offset="0%" stop-color="#fbbf24" stop-opacity="0" />
-      <stop offset="50%" stop-color="#fde68a" stop-opacity="0.65" />
+      <stop offset="18%" stop-color="#f59e0b" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#fef3c7" stop-opacity="1" />
+      <stop offset="82%" stop-color="#d97706" stop-opacity="0.85" />
       <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
     </linearGradient>
+
+    <linearGradient id="lensingHalo" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0.9" />
+    </linearGradient>
+
+    <radialGradient id="photonRing" cx="50%" cy="50%" r="50%">
+      <stop offset="78%" stop-color="#000000" stop-opacity="1" />
+      <stop offset="92%" stop-color="#f59e0b" stop-opacity="0.9" />
+      <stop offset="97%" stop-color="#fef3c7" stop-opacity="1" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+
     <style>
-      .title { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: 34px; fill: #fef3c7; letter-spacing: 12px; }
-      .sub { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; fill: #d97706; letter-spacing: 5px; }
+      .title { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 300; font-size: 32px; fill: #ffffff; letter-spacing: 13px; }
+      .sub { font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; fill: #fcd34d; letter-spacing: 5px; }
       .coord { font-family: 'Consolas', monospace; font-size: 10px; fill: #78716c; letter-spacing: 2px; }
     </style>
   </defs>
 
-  <rect width="1000" height="260" fill="#020205" rx="8" />
-  <rect width="1000" height="260" fill="url(#gargantuaGlow)" rx="8" />
-  <rect x="1" y="1" width="998" height="258" fill="none" stroke="#292524" stroke-width="1" rx="8" />
+  <!-- Deep Space Canvas -->
+  <rect width="1000" height="280" fill="#020204" rx="8" />
+  <rect width="1000" height="280" fill="url(#nebulaGlow)" rx="8" />
+  <rect x="1" y="1" width="998" height="278" fill="none" stroke="#292524" stroke-width="1" rx="8" />
 
-  <!-- Dynamic Twinkling Starfield -->
+  <!-- Twinkling Deep-Space Starfield -->
   <g fill="#ffffff">
-    <circle cx="90" cy="45" r="1.2"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.2s" repeatCount="indefinite"/></circle>
-    <circle cx="180" cy="190" r="1.5"><animate attributeName="opacity" values="0.8;0.1;0.8" dur="5.5s" repeatCount="indefinite"/></circle>
-    <circle cx="260" cy="60" r="1"><animate attributeName="opacity" values="0.1;0.7;0.1" dur="3.8s" repeatCount="indefinite"/></circle>
-    <circle cx="340" cy="215" r="1.3"><animate attributeName="opacity" values="0.3;1;0.3" dur="6.1s" repeatCount="indefinite"/></circle>
-    <circle cx="420" cy="35" r="1.1"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="4.9s" repeatCount="indefinite"/></circle>
-    <circle cx="610" cy="42" r="1.4"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.2s" repeatCount="indefinite"/></circle>
-    <circle cx="710" cy="205" r="1.1"><animate attributeName="opacity" values="0.7;0.15;0.7" dur="4.4s" repeatCount="indefinite"/></circle>
-    <circle cx="810" cy="55" r="1.6"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="6.8s" repeatCount="indefinite"/></circle>
-    <circle cx="890" cy="180" r="1.2"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="5.0s" repeatCount="indefinite"/></circle>
-    <circle cx="930" cy="85" r="1"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.6s" repeatCount="indefinite"/></circle>
-    <circle cx="135" cy="130" r="0.9"><animate attributeName="opacity" values="0.1;0.6;0.1" dur="4.7s" repeatCount="indefinite"/></circle>
-    <circle cx="865" cy="125" r="1"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="5.8s" repeatCount="indefinite"/></circle>
+    <circle cx="75" cy="48" r="1.2"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.1s" repeatCount="indefinite"/></circle>
+    <circle cx="155" cy="210" r="1.5"><animate attributeName="opacity" values="0.85;0.15;0.85" dur="5.3s" repeatCount="indefinite"/></circle>
+    <circle cx="230" cy="65" r="1"><animate attributeName="opacity" values="0.1;0.75;0.1" dur="3.9s" repeatCount="indefinite"/></circle>
+    <circle cx="310" cy="235" r="1.3"><animate attributeName="opacity" values="0.3;1;0.3" dur="6.2s" repeatCount="indefinite"/></circle>
+    <circle cx="395" cy="36" r="1.1"><animate attributeName="opacity" values="0.9;0.2;0.9" dur="4.8s" repeatCount="indefinite"/></circle>
+    <circle cx="620" cy="38" r="1.4"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="5.1s" repeatCount="indefinite"/></circle>
+    <circle cx="705" cy="225" r="1.1"><animate attributeName="opacity" values="0.75;0.15;0.75" dur="4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="795" cy="58" r="1.6"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="6.6s" repeatCount="indefinite"/></circle>
+    <circle cx="885" cy="195" r="1.2"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="5.0s" repeatCount="indefinite"/></circle>
+    <circle cx="940" cy="80" r="1"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="3.7s" repeatCount="indefinite"/></circle>
   </g>
 
-  <!-- Subtle Orbital & Accretion Ring -->
-  <ellipse cx="500" cy="130" rx="340" ry="38" fill="none" stroke="url(#ringGrad)" stroke-width="1.2">
-    <animateTransform attributeName="transform" type="rotate" from="-4 500 130" to="4 500 130" dur="14s" repeatCount="indefinite" additive="sum" />
-  </ellipse>
-  <circle cx="500" cy="130" r="88" fill="none" stroke="#f59e0b" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="4 8">
-    <animateTransform attributeName="transform" type="rotate" from="0 500 130" to="360 500 130" dur="60s" repeatCount="indefinite" />
-  </circle>
+  <!-- GARGANTUA BLACK HOLE SYSTEM (CENTERED AT 500, 140) -->
+  <g transform="rotate(-7 500 140)">
+    <!-- Gravitational Lensing Upper & Lower Light Warping Arches -->
+    <circle cx="500" cy="140" r="76" fill="none" stroke="url(#lensingHalo)" stroke-width="5" filter="url(#softBlur)">
+      <animate attributeName="r" values="75;78;75" dur="6s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="500" cy="140" r="73" fill="none" stroke="#fef3c7" stroke-opacity="0.75" stroke-width="1.5" />
 
-  <!-- Astronomy Crosshairs & Telemetry -->
-  <text x="28" y="30" class="coord">SECTOR // TESS-MAST ARCHIVE</text>
-  <text x="785" y="30" class="coord">STATUS // AUTONOMOUS</text>
-  <text x="28" y="242" class="coord">RA/DEC DEEP SKY SWEEP</text>
-  <text x="805" y="242" class="coord">PIPELINE // V9.2</text>
+    <!-- Back Accretion Disk Plasma -->
+    <ellipse cx="500" cy="140" rx="290" ry="26" fill="none" stroke="url(#accretionMain)" stroke-width="10" filter="url(#softBlur)" opacity="0.7" />
+    <ellipse cx="500" cy="140" rx="260" ry="20" fill="none" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="45 18 12 22">
+      <animateTransform attributeName="transform" type="rotate" from="0 500 140" to="360 500 140" dur="22s" repeatCount="indefinite" />
+    </ellipse>
 
-  <!-- Main Interstellar Title -->
-  <text x="505" y="122" text-anchor="middle" class="title">NASA • TESS • HUNTER</text>
-  <line x1="260" y1="142" x2="740" y2="142" stroke="url(#ringGrad)" stroke-width="1" />
-  <text x="503" y="168" text-anchor="middle" class="sub">AUTONOMOUS EXOPLANET DETECTION PIPELINE</text>
+    <!-- Event Horizon (Pure Black Hole Shadow + Photon Ring) -->
+    <circle cx="500" cy="140" r="64" fill="url(#photonRing)" />
+    <circle cx="500" cy="140" r="56" fill="#000000" />
+
+    <!-- Foreground Relativistic Accretion Stream Crossing In Front of Event Horizon -->
+    <path d="M 200 140 Q 500 166 800 140" fill="none" stroke="url(#accretionMain)" stroke-width="9" filter="url(#softBlur)" />
+    <path d="M 225 140 Q 500 162 775 140" fill="none" stroke="#fffbeb" stroke-width="2.2" stroke-dasharray="60 14 20 14">
+      <animate attributeName="stroke-dashoffset" from="0" to="-216" dur="5s" repeatCount="indefinite" />
+    </path>
+    <path d="M 255 140 Q 500 156 745 140" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="30 25">
+      <animate attributeName="stroke-dashoffset" from="0" to="-165" dur="3.5s" repeatCount="indefinite" />
+    </path>
+  </g>
+
+  <!-- Telemetry Corners -->
+  <text x="26" y="28" class="coord">SINGULARITY // GARGANTUA-TESS</text>
+  <text x="795" y="28" class="coord">STATUS // AUTONOMOUS</text>
+  <text x="26" y="262" class="coord">RA/DEC DEEP SKY SWEEP</text>
+  <text x="815" y="262" class="coord">PIPELINE // V9.2</text>
+
+  <!-- Crisp Centered Typography Over Event Horizon -->
+  <text x="506" y="136" text-anchor="middle" class="title">NASA • TESS • HUNTER</text>
+  <text x="503" y="188" text-anchor="middle" class="sub">AUTONOMOUS EXOPLANET DETECTION PIPELINE</text>
 </svg>
