@@ -1,14 +1,14 @@
-<div align="center">
+<<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090d16,50:1e1b4b,100:4c1d95&height=200&section=header&text=NASA%20TESS%20Hunter&fontSize=52&fontColor=38bdf8&animation=fadeIn&fontAlignY=38&desc=Autonomous%20Exoplanet%20Detection%20Pipeline%20V9.2&descAlignY=58&descSize=18" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,55:1c1208,100:78350f&height=210&section=header&text=NASA%20TESS%20Hunter&fontSize=54&fontColor=fbbf24&animation=fadeIn&fontAlignY=38&desc=Autonomous%20Exoplanet%20Detection%20Pipeline%20V9.2&descAlignY=58&descSize=18" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1500&color=38BDF8&center=true&vCenter=true&width=760&lines=Sooner+or+later%2C+either+we+find+them+or+they+find+us.;Hunting+Uncataloged+Worlds+in+Raw+NASA+TESS+Data;Independent+Exoplanet+Research+by+Hendika+Arif+M." alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Space+Mono&weight=700&size=20&pause=1500&color=FBBF24&center=true&vCenter=true&width=780&lines=Sooner+or+later%2C+either+we+find+them+or+they+find+us.;Hunting+Uncataloged+Worlds+in+Raw+NASA+TESS+Data;Independent+Exoplanet+Research+by+Hendika+Arif+M." alt="Typing SVG" />
 
 <br/>
 
-<img src="https://img.shields.io/badge/NASA_TESS-Exoplanet_Hunter_V9.2-0ea5e9?style=for-the-badge&logo=nasa&logoColor=white" />
-<img src="https://img.shields.io/badge/Uncataloged_Candidates-3_Logged-10b981?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/NASA_TESS-Exoplanet_Hunter_V9.2-d97706?style=for-the-badge&logo=nasa&logoColor=white" />
+<img src="https://img.shields.io/badge/Uncataloged_Candidates-3_Logged-1c1917?style=for-the-badge&labelColor=b45309" />
+<img src="https://img.shields.io/badge/Python-3.10%2B-09090b?style=for-the-badge&logo=python&logoColor=fbbf24" />
 
 </div>
 
