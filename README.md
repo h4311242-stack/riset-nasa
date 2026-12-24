@@ -2,8 +2,6 @@
 
 <img src="interstellar_header.svg?sanitize=true" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Courier+Prime&weight=400&size=18&duration=10000&pause=3500&color=FDE68A&center=true&vCenter=true&width=860&letterSpacing=2px&lines=Sooner+or+later%2C+either+we+find+them+or+they+find+us.;Hunting+Uncataloged+Worlds+in+Raw+NASA+TESS+Data;Independent+Exoplanet+Research+by+Hendika+Arif+M." alt="Typing SVG" />
-
 <br/>
 
 <img src="https://img.shields.io/badge/NASA_TESS-EXOPLANET_HUNTER_V9.2-09090b?style=flat-square&logo=nasa&logoColor=fbbf24&labelColor=020205" />
