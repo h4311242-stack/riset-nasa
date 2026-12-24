@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="interstellar_header.svg?sanitize=true" width="100%" />
+<img src="interstellar_header.svg?v=2&sanitize=true" width="100%" />
 
 <br/>
 
