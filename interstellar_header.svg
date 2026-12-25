@@ -1,4 +1,4 @@
-<svg width="1000" height="300" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg">
+﻿<svg width="1000" height="300" viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Deep Space Subtle Nebula & Starlight Gradient -->
     <radialGradient id="deepCosmos" cx="50%" cy="45%" r="60%">
@@ -75,10 +75,10 @@
 
   <!-- Subtle Corner Astronomy Telemetry -->
   <text x="28" y="28" class="meta">TESS // DEEP SKY SURVEY</text>
-  <text x="815" y="28" class="meta">PIPELINE // V9.2</text>
+  <text x="815" y="28" class="meta">PIPELINE // V10.0</text>
 
   <!-- Clean Minimalist Title -->
-  <text x="508" y="116" text-anchor="middle" class="title">NASA • TESS • HUNTER</text>
+  <text x="508" y="116" text-anchor="middle" class="title">NASA â€¢ TESS â€¢ HUNTER</text>
   <text x="503" y="178" text-anchor="middle" class="sub">AUTONOMOUS EXOPLANET DETECTION PIPELINE</text>
 
   <!-- Ultra-Smooth, Slow Cinematic Cross-Fade Quotes (24s Total Cycle, 8s Each) -->
@@ -97,3 +97,4 @@
     <animate attributeName="opacity" values="0;0;0;0;0;0;1;1;0;0" keyTimes="0;0.3;0.5;0.68;0.75;0.76;0.82;0.94;1;1" dur="24s" repeatCount="indefinite" />
   </text>
 </svg>
+
