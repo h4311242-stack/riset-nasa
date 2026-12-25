@@ -85,13 +85,14 @@ python bls_exoplanet_hunter.py
 
 ## Support & Sponsorship
 
-Independent astronomical research and open-source pipeline development require continuous computing time, storage, and data analysis effort. If you find this project valuable or wish to support my independent research journey:
+Independent astronomical research and open-source pipeline development require continuous computing time, storage, and hardware upgrades. If you find this project valuable or wish to support my independent research journey:
 
+* **Direct Research & Setup Support:** Help support my computing setup and ongoing TESS data analysis via [Ko-fi (`ko-fi.com/masend1`)](https://ko-fi.com/masend1).
 * **Star & Share:** Give this repository a **Star** on [GitHub](https://github.com/masend1/riset-nasa) to help other researchers discover the pipeline.
 * **Verify & Cite Researcher Profile:** Connect or view verified publications on [ORCID (`0009-0006-9543-6975`)](https://orcid.org/0009-0006-9543-6975).
-* **Direct Support / Tip Jar:** *(Optional ? replace the links below with your active Saweria / Trakteer / Ko-fi / PayPal URL)*
 
 <div align="left">
+  <a href="https://ko-fi.com/masend1"><img src="https://img.shields.io/badge/KO--FI-SUPPORT_MY_RESEARCH-09090b?style=flat-square&logo=ko-fi&logoColor=ff5e5b&labelColor=020205" alt="Support on Ko-fi" /></a>
   <a href="https://github.com/masend1/riset-nasa"><img src="https://img.shields.io/badge/GITHUB-STAR_REPOSITORY-09090b?style=flat-square&logo=github&logoColor=fbbf24&labelColor=020205" alt="Star on GitHub" /></a>
   <a href="https://orcid.org/0009-0006-9543-6975"><img src="https://img.shields.io/badge/ORCID-0009--0006--9543--6975-09090b?style=flat-square&logo=orcid&logoColor=A6CE39&labelColor=020205" alt="ORCID" /></a>
 </div>
