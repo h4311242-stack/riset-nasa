@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="interstellar_header.svg?v=2&sanitize=true" width="100%" />
 
@@ -11,7 +11,7 @@
 </div>
 
 
-# ðŸ”­ Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V10.0)
+#  Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V10.0)
 
 > *"Sooner or later, either we find them or they find us."*
 
@@ -21,7 +21,7 @@ Developed and maintained by **Hendika Arif M.** (`@masend1` / ExoFOP-TESS: `arif
 
 ---
 
-## ðŸŒŸ Featured Uncataloged Candidates (Logged on NASA/Caltech ExoFOP-TESS)
+##  Featured Uncataloged Candidates (Logged on NASA/Caltech ExoFOP-TESS)
 
 All three candidates below were detected from recent TESS sectors with **0 TOIs** and **0 CTOIs** at the time of discovery, vetted for flat out-of-transit baselines and odd/even transit depth consistency, and officially logged on **ExoFOP-TESS** and **Planet Hunters TESS**:
 
@@ -31,22 +31,22 @@ All three candidates below were detected from recent TESS sectors with **0 TOIs*
 | **[TIC 142607687](https://caltech.edu)** | F-Type (`Tmag 11.48`, `6264 K`) | Sector 87 | `2.0996 d` | `~2.10%` | `~2.30 R_Jup` | Logged (`data tag 488732`) | [Planet Hunters TESS #4210726]([https://zooniverse.org](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4210726)) |
 | **[TIC 78712480](https://caltech.edu)** | F-Type (`1.42 R_Sun`) | Sector 90 | `3.9022 d` | `~1.45%` | `~1.85 R_Jup` | Logged (`data tag 488631`) | [Planet Hunters TESS #4210517]([https://zooniverse.org](https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2110/4210517)) |
 
-### ðŸ“Š 4-Panel Vetting Plots
+###  4-Panel Vetting Plots
 
-#### 1. TIC 286204798 (Sector 83 â€” Bright Solar-Type Host, Milky Way Plane)
+#### 1. TIC 286204798 (Sector 83  Bright Solar-Type Host, Milky Way Plane)
 ![TIC 286204798 Vetting Plot](V9_CANDIDATE_TIC_286204798_S83.png)
 
-#### 2. TIC 142607687 (Sector 87 â€” Milky Way Plane)
+#### 2. TIC 142607687 (Sector 87  Milky Way Plane)
 ![TIC 142607687 Vetting Plot](V9_CANDIDATE_TIC_142607687_S87.png)
 
-#### 3. TIC 78712480 (Sector 90 â€” Outer Galactic Sky)
+#### 3. TIC 78712480 (Sector 90  Outer Galactic Sky)
 ![TIC 78712480 Vetting Plot](V9_CANDIDATE_TIC_78712480_S90.png)
 
 ---
 
-## âš™ï¸ Key Features of `bls_exoplanet_hunter.py` (V10.0)
+##  Key Features of `bls_exoplanet_hunter.py` (V10.0)
 
-- **Multi-Region Autonomous Sky Sweep:** Alternates across both the **Milky Way Plane** and **Outer Galactic Sky**, targeting bright dwarf stars (`Tmag` 7.0â€“12.5, `Teff` 3000â€“6800 K, `log(g)` >= 4.0).
+- **Multi-Region Autonomous Sky Sweep:** Alternates across both the **Milky Way Plane** and **Outer Galactic Sky**, targeting bright dwarf stars (`Tmag` 7.012.5, `Teff` 30006800 K, `log(g)` >= 4.0).
 - **45-Second Network Timeout & Auto-Retry Guard:** Prevents stalled MAST downloads from freezing overnight runs while automatically recovering from transient network interruptions.
 - **5-Stage Automated Vetting Gate:**
   1. **Outlier & Trend Cleaning:** Removes cosmic-ray outliers and flattens stellar variability (`window_length=101`).
@@ -58,7 +58,7 @@ All three candidates below were detected from recent TESS sectors with **0 TOIs*
 
 ---
 
-## ðŸš€ Quick Start (Run on Any PC)
+##  Quick Start (Run on Any PC)
 
 ### 1. Clone the Repository
 ```bash
@@ -78,7 +78,7 @@ python bls_exoplanet_hunter.py
 
 ---
 
-## â˜• Support This Independent Research
+##  Support This Independent Research
 
 Running continuous light-curve sweeps, data analysis, and independent citizen science from Indonesia takes time, electricity, and computing resources. If you find this pipeline or its candidate discoveries useful, you can support the project via:
 
@@ -87,7 +87,7 @@ Running continuous light-curve sweeps, data analysis, and independent citizen sc
 
 ---
 
-## ðŸ“œ Disclaimer
+##  Disclaimer
 
 All flagged signals in `v10_habitable_candidates_log.csv` and the plots above represent **unconfirmed transit candidates** intended for community vetting, centroid analysis, and ground-based follow-up observations.
 
