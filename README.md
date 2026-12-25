@@ -64,26 +64,14 @@ Developed and maintained by **Hendika Arif M.** ([ORCID: `0009-0006-9543-6975`](
 
 ---
 
-## Complete Setup & Usage Tutorial
+## Execution & Reproducibility
 
-### 1. Clone or Download Repository
-```bash
-git clone https://github.com/masend1/riset-nasa.git
-cd riset-nasa
-```
-
-### 2. Install Required Astronomical Libraries
-Ensure **Python 3.10+** is installed, then run:
 ```bash
 pip install lightkurve astropy astroquery matplotlib numpy scipy
-```
-
-### 3. Launch the Autonomous Hunter
-```bash
 python bls_exoplanet_hunter.py
 ```
-* **Automatic Logging:** Every candidate that passes all vetting filters is automatically appended to `v10_habitable_candidates_log.csv`.
-* **Visual Reports:** High-resolution diagnostic figures (`V10_HABITABLE_ZONE_TIC_*.png` / `V10_UNCLAIMED_TRANSIT_TIC_*.png`) are saved directly in the working directory.
+
+* **Telemetry & Output:** Validated candidates passing all false-positive checks are appended automatically to `v10_habitable_candidates_log.csv`, accompanied by multi-panel diagnostic figures (`V10_*.png`).
 
 ---
 
