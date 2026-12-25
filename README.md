@@ -87,7 +87,7 @@ python bls_exoplanet_hunter.py
 
 Independent astronomical research and open-source pipeline development require continuous computing time, storage, and hardware upgrades. If you find this project valuable or wish to support my independent research journey:
 
-* **Direct Research & Setup Support:** Help support my computing setup and ongoing TESS data analysis via [Ko-fi (`ko-fi.com/masend1`)](https://ko-fi.com/masend1).
+* **Direct Research & Setup Support:** Help support my computing setup and ongoing TESS data analysis via [Ko-fi (`ko-fi.com/masend1`)](https://ko-fi.com/masend1). OR (https://sociabuzz.com/yokenn19/tribe)
 * **Star & Share:** Give this repository a **Star** on [GitHub](https://github.com/masend1/riset-nasa) to help other researchers discover the pipeline.
 * **Verify & Cite Researcher Profile:** Connect or view verified publications on [ORCID (`0009-0006-9543-6975`)](https://orcid.org/0009-0006-9543-6975).
 
