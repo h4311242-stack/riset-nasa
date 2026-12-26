@@ -4,7 +4,7 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/NASA_TESS-EXOPLANET_HUNTER_V10.0-09090b?style=flat-square&logo=nasa&logoColor=fbbf24&labelColor=020205" />
+<img src="https://img.shields.io/badge/NASA_TESS-EXOPLANET_HUNTER_V11.0-09090b?style=flat-square&logo=nasa&logoColor=fbbf24&labelColor=020205" />
 <img src="https://img.shields.io/badge/UNCATALOGED_CANDIDATES-3_LOGGED-09090b?style=flat-square&labelColor=020205" />
 <img src="https://img.shields.io/badge/PYTHON-3.10%2B-09090b?style=flat-square&logo=python&logoColor=fbbf24&labelColor=020205" />
 <a href="https://doi.org/10.5281/zenodo.25630241"><img src="https://zenodo.org/badge/github/1507850333.svg" alt="DOI" /></a>
@@ -12,7 +12,7 @@
 
 </div>
 
-# Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V10.0)
+# Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V11.0)
 
 > *"Sooner or later, either we find them or they find us."*
 
@@ -32,11 +32,11 @@ Developed and maintained by **Hendika Arif M.** ([ORCID: `0009-0006-9543-6975`](
 
 ---
 
-## Core Scientific Capabilities (V10.0)
+## Core Scientific Capabilities (V11.0)
 
 * **Global NASA Archive Exclusion Shield:** Automatically cross-matches and excludes **4,578+ Confirmed Exoplanets** (`pscomppars`) and **7,841+ Official NASA TOIs** (`toi`) before downloading light curves to guarantee zero duplicate claims.
 * **Multi-Sector Stitching & Detrending:** Combines multiple TESS observation sectors (`SPOC` & `QLP` cadences) via `lightkurve` and flattens intrinsic stellar variability using Savitzky-Golay filtering.
-* **Habitable Zone & Extended Period Search (`0.6 ? 45 Days`):** Calculates planetary radius (`R_Earth`), stellar insolation, and equilibrium temperature (`180 K ? 325 K` liquid-water regime) directly from native TESS FITS stellar parameters (`TEFF`, `RADIUS`, `TESSMAG`).
+* **Astrobiology, Earth Similarity Index (`ESI`) & Biosphere Vetting (`0.6 ? 50 Days`):** Calculates planetary radius (`R_Earth`), stellar insolation, and equilibrium temperature (`180 K ? 325 K` liquid-water regime) directly from native TESS FITS stellar parameters (`TEFF`, `RADIUS`, `TESSMAG`).
 * **3-Layer False-Positive Vetting:**
   1. *Odd vs. Even Transit Depth Consistency* (rejects blended or hierarchical eclipsing binaries).
   2. *Secondary Eclipse Detection at Phase 0.5* (eliminates self-luminous stellar companions).
@@ -71,7 +71,7 @@ pip install lightkurve astropy astroquery matplotlib numpy scipy
 python bls_exoplanet_hunter.py
 ```
 
-* **Telemetry & Output:** Validated candidates passing all false-positive checks are appended automatically to `v10_habitable_candidates_log.csv`, accompanied by multi-panel diagnostic figures (`V10_*.png`).
+* **Telemetry & Output:** Validated candidates passing all false-positive checks are appended automatically to `v11_biosphere_candidates_log.csv`, accompanied by multi-panel diagnostic figures (`V11_*.png`).
 
 ---
 
@@ -87,7 +87,7 @@ python bls_exoplanet_hunter.py
 
 Independent astronomical research and open-source pipeline development require continuous computing time, storage, and hardware upgrades. If you find this project valuable or wish to support my independent research journey:
 
-* **Direct Research & Setup Support:** Help support my computing setup and ongoing TESS data analysis via [Ko-fi (`ko-fi.com/masend1`)](https://ko-fi.com/masend1). OR (https://sociabuzz.com/yokenn19/tribe)
+* **Direct Research & Setup Support:** Help support my computing setup and ongoing TESS data analysis via [Ko-fi (`ko-fi.com/masend1`)](https://ko-fi.com/masend1).
 * **Star & Share:** Give this repository a **Star** on [GitHub](https://github.com/masend1/riset-nasa) to help other researchers discover the pipeline.
 * **Verify & Cite Researcher Profile:** Connect or view verified publications on [ORCID (`0009-0006-9543-6975`)](https://orcid.org/0009-0006-9543-6975).
 
@@ -103,7 +103,7 @@ Independent astronomical research and open-source pipeline development require c
 
 If you use, fork, or reference this pipeline in your research or projects, please cite the archived CERN/Zenodo release:
 
-> Hendika Arif M. (2026). *Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V10.0)*. Zenodo. https://doi.org/10.5281/zenodo.25630241
+> Hendika Arif M. (2026). *Automated NASA TESS Exoplanet & Eclipsing Binary Hunting Pipeline (V11.0)*. Zenodo. https://doi.org/10.5281/zenodo.25630241
 
 ---
 
